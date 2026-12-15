@@ -44,20 +44,22 @@
         "roadrunner/app-logger": "^1.3"
     },
     "require-dev": {
+        "bamarni/composer-bin-plugin": "^1.8",
         "buggregator/trap": "^1.13",
         "llm/skills": "^1.14",
         "roxblnfk/unpoly": "^1.8",
         "spiral/code-style": "^2.3.1",
         "symfony/polyfill-php83": "*",
         "testo/codecov": "^0.2.5",
-        "testo/testo": "^0.10.55",
-        "vimeo/psalm": "^7.0.1"
+        "testo/testo": "^0.10.55"
     },
     "scripts": {
         "cs:diff": "php-cs-fixer fix --dry-run -v --diff",
         "cs:fix": "php-cs-fixer fix -v",
         "test": "testo",
-        "psalm": "psalm"
+        "psalm": "psalm -c vendor-bin/psalm/psalm.xml",
+        "psalm:baseline": "psalm -c vendor-bin/psalm/psalm.xml --set-baseline=vendor-bin/psalm/psalm-baseline.xml",
+        "psalm:ci": "psalm -c vendor-bin/psalm/psalm.xml --output-format=github --shepherd --show-info=false --stats --threads=4"
     },
     "autoload": {
         "psr-4": {
@@ -77,6 +79,7 @@
     ],
     "config": {
         "allow-plugins": {
+            "bamarni/composer-bin-plugin": true,
             "llm/skills": true
         },
         "sort-packages": true,
@@ -84,6 +87,13 @@
             "ignore": {
                 "GHSA-g9pc-8g42-g6vq": "False positive: the range < 2025.1.0 also matches RoadRunner 3.x, which is not affected"
             }
+        }
+    },
+    "extra": {
+        "bamarni-bin": {
+            "bin-links": true,
+            "forward-command": false,
+            "target-directory": "vendor-bin"
         }
     },
     "minimum-stability": "dev",

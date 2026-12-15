@@ -15,6 +15,8 @@ use Testo\Inline\TestInline;
 
 /**
  * @api
+ * @psalm-suppress ImmutableDependency Psalm charges `Stringable::__toString()` and app-logger calls with
+ *     `write-refs`, a capability the psr/log stub leaves out of `LoggerInterface::log()`.
  */
 class RpcLogger implements LoggerInterface
 {
