@@ -35,16 +35,16 @@ final class FallbackProcessor implements ObjectProcessor
     #[\Override]
     public function process(object $value, callable $processor): array
     {
-        if ($this->exporting->contains($value)) {
+        if ($this->exporting->offsetExists($value)) {
             return ['@class' => $value::class];
         }
 
         $properties = [];
-        $this->exporting->attach($value);
+        $this->exporting->offsetSet($value);
         try {
             /** @var mixed $property */
             foreach (\get_object_vars($value) as $name => $property) {
-                if (\is_object($property) && $this->exporting->contains($property)) {
+                if (\is_object($property) && $this->exporting->offsetExists($property)) {
                     continue;
                 }
 
@@ -52,7 +52,7 @@ final class FallbackProcessor implements ObjectProcessor
                 $properties[$name] = $processor($property);
             }
         } finally {
-            $this->exporting->detach($value);
+            $this->exporting->offsetUnset($value);
         }
 
         return ['@class' => $value::class] + $properties;
