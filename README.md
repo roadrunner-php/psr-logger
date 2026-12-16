@@ -14,6 +14,7 @@
 
 [![Psalm Level](https://shepherd.dev/github/roadrunner-php/psr-logger/level.svg)](https://shepherd.dev/github/roadrunner-php/psr-logger)
 [![Type Coverage](https://shepherd.dev/github/roadrunner-php/psr-logger/coverage.svg)](https://shepherd.dev/github/roadrunner-php/psr-logger)
+[![Codecov](https://codecov.io/gh/roadrunner-php/psr-logger/branch/1.x/graph/badge.svg)](https://app.codecov.io/gh/roadrunner-php/psr-logger/tree/1.x)
 [![Mutation testing badge](https://img.shields.io/endpoint?style=flat&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2Froadrunner-php%2Fpsr-logger%2F1.x)](https://dashboard.stryker-mutator.io/reports/github.com/roadrunner-php/psr-logger/1.x)
 
 </div>
@@ -94,7 +95,7 @@ $logger->log(\Psr\Log\LogLevel::ERROR, 'Something went wrong', [
 The RPC logger provides several advantages over RoadRunner's built-in STDERR Logger:
 
 - **Log Level Control**: RPC Logger controls the actual log level sent to RoadRunner server, ensuring proper level filtering and display in RoadRunner logs. Messages from STDERR Logger are processed by RoadRunner with `info` level.
-- **Context Support**: RPC logger preserves structured context data (arrays, objects). STDERR Logger outputs only the message string, ignoring context.
+- **Context Support**: RPC logger sends each context value as a separate attribute of the log entry. STDERR Logger appends the whole context to the message text as JSON.
 
 ## Log Levels
 
