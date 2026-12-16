@@ -11,6 +11,7 @@
         "log",
         "rpc"
     ],
+    "homepage": "https://roadrunner.dev/",
     "license": "MIT",
     "authors": [
         {
@@ -30,13 +31,18 @@
             "homepage": "https://github.com/roadrunner-php/psr-logger/graphs/contributors"
         }
     ],
-    "homepage": "https://roadrunner.dev/",
     "support": {
-        "docs": "https://docs.roadrunner.dev/docs/logging-and-observability/applogger",
         "issues": "https://github.com/roadrunner-php/psr-logger/issues",
         "source": "https://github.com/roadrunner-php/psr-logger",
-        "chat": "https://discord.gg/V6EK4he"
+        "docs": "https://docs.roadrunner.dev/docs/logging-and-observability/applogger",
+        "chat": "https://discord.gg/spiralphp"
     },
+    "funding": [
+        {
+            "type": "github",
+            "url": "https://github.com/sponsors/roadrunner-server"
+        }
+    ],
     "require": {
         "php": ">=8.2",
         "ext-json": "*",
@@ -82,12 +88,6 @@
             "RoadRunner\\PsrLogger\\Tests\\": "tests"
         }
     },
-    "funding": [
-        {
-            "type": "github",
-            "url": "https://github.com/sponsors/roadrunner-server"
-        }
-    ],
     "config": {
         "allow-plugins": {
             "bamarni/composer-bin-plugin": true,
