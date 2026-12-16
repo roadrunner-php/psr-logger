@@ -146,7 +146,7 @@ The logger maps PSR-3 log levels to RoadRunner logging methods as follows:
 
 The logger supports structured logging with context arrays. Context data is processed by a context processor before being passed to the underlying RoadRunner logger.
 
-The RoadRunner app-logger client drops a value it cannot encode, so before sending, invalid UTF-8 in the message and in context strings, keys and arrays at any depth is replaced with `U+FFFD`, and a `NAN`, `INF` or `-INF` value is sent as a string. With a custom processor, what JSON cannot hold inside an array is replaced as Monolog does instead of losing the attribute: a reference cycle or a resource becomes `null`, a non-finite float or a pure enum becomes `0`. Objects returned by a custom processor at the top level of the context are sent as they are.
+A value that cannot be encoded never costs you the entry: the app-logger client replaces it. Invalid UTF-8 in the message and in context strings, keys and arrays at any depth becomes `U+FFFD`, and a `NAN`, `INF` or `-INF` value is sent as a string. With a custom processor, what JSON cannot hold inside an array is replaced as well: a reference cycle or a resource becomes `null`, a non-finite float or a pure enum becomes `0`. If `jsonSerialize()` or `__toString()` of a value throws, the attribute holds the type of the value and the exception message.
 
 Context keys `time`, `level`, `msg` and `logger` are sent as `context.time`, `context.level` and so on: RoadRunner prints attributes next to its own fields with these names, and a duplicate key would override the real time, level or message in JSON readers.
 
