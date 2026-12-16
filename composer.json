@@ -59,15 +59,15 @@
         "cs:fix": "php-cs-fixer fix -v",
         "infect": [
             "@putenv XDEBUG_MODE=coverage",
-            "infection --threads=max --min-msi=95 --min-covered-msi=95"
+            "infection --threads=max --min-msi=100 --min-covered-msi=100"
         ],
         "infect:ci": [
             "@putenv XDEBUG_MODE=coverage",
-            "infection --ansi --threads=max --logger-github --show-mutations=0 --min-msi=95 --min-covered-msi=95"
+            "infection --ansi --threads=max --logger-github --show-mutations=0 --min-msi=100 --min-covered-msi=100"
         ],
         "infect:ci-diff": [
             "@putenv XDEBUG_MODE=coverage",
-            "infection --ansi --threads=max --logger-github --show-mutations=0 --min-msi=95 --min-covered-msi=95 --git-diff-lines --ignore-msi-with-no-mutations"
+            "infection --ansi --threads=max --logger-github --show-mutations=0 --min-msi=100 --min-covered-msi=100 --git-diff-lines --ignore-msi-with-no-mutations"
         ],
         "test": "testo",
         "psalm": "psalm -c vendor-bin/psalm/psalm.xml",
