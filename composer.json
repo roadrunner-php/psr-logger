@@ -50,12 +50,25 @@
         "roxblnfk/unpoly": "^1.8",
         "spiral/code-style": "^2.3.1",
         "symfony/polyfill-php83": "*",
+        "testo/bridge-infection": "^0.1.9",
         "testo/codecov": "^0.2.5",
         "testo/testo": "^0.10.55"
     },
     "scripts": {
         "cs:diff": "php-cs-fixer fix --dry-run -v --diff",
         "cs:fix": "php-cs-fixer fix -v",
+        "infect": [
+            "@putenv XDEBUG_MODE=coverage",
+            "infection --threads=max --min-msi=95 --min-covered-msi=95"
+        ],
+        "infect:ci": [
+            "@putenv XDEBUG_MODE=coverage",
+            "infection --ansi --threads=max --logger-github --show-mutations=0 --min-msi=95 --min-covered-msi=95"
+        ],
+        "infect:ci-diff": [
+            "@putenv XDEBUG_MODE=coverage",
+            "infection --ansi --threads=max --logger-github --show-mutations=0 --min-msi=95 --min-covered-msi=95 --git-diff-lines --ignore-msi-with-no-mutations"
+        ],
         "test": "testo",
         "psalm": "psalm -c vendor-bin/psalm/psalm.xml",
         "psalm:baseline": "psalm -c vendor-bin/psalm/psalm.xml --set-baseline=vendor-bin/psalm/psalm-baseline.xml",
