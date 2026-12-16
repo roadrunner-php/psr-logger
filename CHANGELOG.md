@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.4.0](https://github.com/roadrunner-php/psr-logger/compare/1.3.0...1.4.0) (2026-12-16)
+
+
+### Features
+
+* require app-logger 2.0 ([#32](https://github.com/roadrunner-php/psr-logger/issues/32)) ([f0cecb2](https://github.com/roadrunner-php/psr-logger/commit/f0cecb27a25e8d2270c953f37fc72be563c0373e))
+
+
+### Documentation
+
+* add the Codecov badge and correct the STDERR Logger comparison ([#33](https://github.com/roadrunner-php/psr-logger/issues/33)) ([726a405](https://github.com/roadrunner-php/psr-logger/commit/726a4051aedbe997dc7073e14a4809fad01e52da))
+
+
+### Code Refactoring
+
+* move Psalm to vendor-bin and upgrade to Psalm 7 ([#30](https://github.com/roadrunner-php/psr-logger/issues/30)) ([b5ead98](https://github.com/roadrunner-php/psr-logger/commit/b5ead980f0175d905cd90106d346db1153670b36))
+
 ## [1.3.0](https://github.com/roadrunner-php/psr-logger/compare/1.2.0...1.3.0) (2026-11-03)
 
 
