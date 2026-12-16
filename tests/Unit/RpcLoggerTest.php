@@ -844,7 +844,7 @@ final class RpcLoggerTest
         }
     }
 
-    public function testLogDropsOnlyArrayWithThrowingJsonSerializable(): void
+    public function testLogReplacesArrayWithThrowingJsonSerializable(): void
     {
         $logger = new RpcLogger($this->appLogger, static fn(array $context): array => $context);
         $throwing = new class implements \JsonSerializable {
@@ -856,7 +856,10 @@ final class RpcLoggerTest
 
         $logger->info('Broken', ['broken' => [$throwing], 'ok' => 1]);
 
-        Assert::same(self::attributes($this->rpc->getLastCall()['payload']), ['ok' => '1']);
+        Assert::same(
+            self::attributes($this->rpc->getLastCall()['payload']),
+            ['broken' => '[array: Not serializable]', 'ok' => '1'],
+        );
     }
 
     public function testLogSendsNonFiniteFloatInArrayOfCustomProcessorAsZero(): void
